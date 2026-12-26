@@ -530,25 +530,107 @@
       transform: translateY(-1px);
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
     }
+    /* Full-viewport fit on desktop when calendar tab is active */
+    @media (min-width: 961px) {
+      body.cal-full-viewport {
+        height: 100vh;
+        overflow: hidden;
+      }
+      body.cal-full-viewport .container {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding: 10px 20px 12px;
+      }
+      body.cal-full-viewport #tab-calendar.active {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      body.cal-full-viewport .cal-workspace {
+        flex: 1;
+        min-height: 0;
+        align-items: stretch;
+      }
+      body.cal-full-viewport .cal-left-col {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        height: 100%;
+      }
+      body.cal-full-viewport .desk-calendar-shell {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      body.cal-full-viewport .calendar-stage {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      body.cal-full-viewport .calendar-page {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      body.cal-full-viewport .cal-days-grid {
+        flex: 1;
+        min-height: 0;
+        grid-template-rows: repeat(var(--cal-rows, 5), minmax(0, 1fr));
+      }
+      body.cal-full-viewport .cal-cell {
+        min-height: 0;
+        height: 100%;
+      }
+      body.cal-full-viewport .day-panel {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        position: static;
+      }
+      body.cal-full-viewport .day-note-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 90px;
+      }
+      body.cal-full-viewport .day-note-wrap .note-box {
+        flex: 1;
+        min-height: 70px;
+      }
+    }
+
+    /* Fresh pastel color per calendar week row */
+    .cal-cell.week-row-0 { background: #f0f7ff; border-color: #dbeafe; }
+    .cal-cell.week-row-1 { background: #f0fdf7; border-color: #d1fae5; }
+    .cal-cell.week-row-2 { background: #f6f3ff; border-color: #e9d5ff; }
+    .cal-cell.week-row-3 { background: #fff7ed; border-color: #fed7aa; }
+    .cal-cell.week-row-4 { background: #fdf2f8; border-color: #fbcfe8; }
+    .cal-cell.week-row-5 { background: #f0fdfa; border-color: #ccfbf1; }
+
     .cal-cell.other-month {
-      opacity: 0.35;
-      background: #f8fafc;
+      opacity: 0.42;
     }
     .cal-cell.selected {
-      border-color: var(--primary);
-      background: #f0f7ff;
-      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.18);
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.22);
+      filter: saturate(1.08);
     }
     .cal-cell.is-today {
-      border-color: #ef4444;
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.16);
     }
     .cal-cell.checked-day {
-      background: #f2fdf7;
-      border-color: #86efac;
+      box-shadow: inset 0 0 0 1.5px rgba(16, 185, 129, 0.55);
     }
     .cal-cell.selected.checked-day {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.2);
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.24), inset 0 0 0 1.5px rgba(16, 185, 129, 0.55);
     }
 
     .cal-cell-top {
@@ -924,7 +1006,7 @@
 
       <div class="cal-workspace">
         <!-- Left: 3D Flip Desk Calendar -->
-        <div>
+        <div class="cal-left-col">
           <div class="desk-calendar-shell">
             <div class="spiral-rings" id="spiralRings"></div>
             <div class="calendar-stage" id="calendarStage">
@@ -1381,12 +1463,18 @@
     }
 
     // Tabs
+    function syncBodyViewportMode(tabName) {
+      document.body.classList.toggle('cal-full-viewport', tabName === 'calendar');
+    }
+    syncBodyViewportMode('calendar');
+
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        syncBodyViewportMode(btn.dataset.tab);
       });
     });
 
@@ -1440,6 +1528,7 @@
         cells.push({ y: ny, m: nm, d: nextD++, other: true });
       }
 
+      const rowCount = cells.length / 7;
       const daysHtml = cells.map((c, idx) => {
         const key = toDateKey(c.y, c.m, c.d);
         const match = findWeekAndPhaseForDate(key);
@@ -1449,10 +1538,12 @@
         const isToday = key === TODAY_KEY;
         const isSelected = key === selectedDateKey;
         const isMonday = idx % 7 === 0;
+        const rowIdx = Math.floor(idx / 7) % 6;
         const showWeekTag = match && (isMonday || key === match.week.start);
 
         const cls = [
           'cal-cell',
+          `week-row-${rowIdx}`,
           c.other ? 'other-month' : '',
           isSelected ? 'selected' : '',
           isToday ? 'is-today' : '',
@@ -1505,7 +1596,7 @@
           <div class="cal-weekday">六</div>
           <div class="cal-weekday">日</div>
         </div>
-        <div class="cal-days-grid">${daysHtml}</div>
+        <div class="cal-days-grid" style="--cal-rows:${rowCount};">${daysHtml}</div>
       `;
     }
 
@@ -1651,7 +1742,7 @@
           ${gateHtml}
         </div>
 
-        <div>
+        <div class="day-note-wrap">
           <label style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">当日作战随手记（自动保存）</label>
           <textarea class="note-box" placeholder="记录今天刷了哪几家深圳公司、面试追问或 Dify 实测进展..." oninput="saveDayNote('${selectedDateKey}', this.value)">${escapeHtml(dayNote)}</textarea>
         </div>
