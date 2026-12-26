@@ -364,67 +364,47 @@
       pointer-events: none;
       transform-style: preserve-3d;
       backface-visibility: hidden;
-    }
-    .calendar-flip-clone::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.18) 100%);
-      opacity: 0;
-      animation: pageShadow 0.56s ease forwards;
-      pointer-events: none;
+      will-change: transform, opacity;
+      contain: layout style paint;
     }
 
-    /* Desk flip (top hinge rotateX) */
+    /* Desk flip (top hinge rotateX) - snappy 360ms ease-out, ends right at 90deg */
     .flip-desk-next-out {
       transform-origin: top center;
-      animation: deskNextOut 0.56s cubic-bezier(0.42, 0, 0.2, 1) forwards;
+      animation: deskNextOut 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .flip-desk-prev-in {
       transform-origin: top center;
-      animation: deskPrevIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: deskPrevIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Book flip (left/right rotateY) */
     .flip-book-next-out {
       transform-origin: left center;
-      animation: bookNextOut 0.56s cubic-bezier(0.42, 0, 0.2, 1) forwards;
+      animation: bookNextOut 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .flip-book-prev-in {
       transform-origin: left center;
-      animation: bookPrevIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .page-reveal {
-      animation: pageReveal 0.42s ease forwards;
+      animation: bookPrevIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes deskNextOut {
-      0% { transform: rotateX(0deg) scale(1); opacity: 1; }
-      55% { transform: rotateX(68deg) scale(0.98); opacity: 0.92; }
-      100% { transform: rotateX(115deg) scale(0.95); opacity: 0; }
+      0% { transform: rotateX(0deg) translateZ(0); opacity: 1; }
+      70% { transform: rotateX(72deg) translateZ(0); opacity: 0.9; }
+      100% { transform: rotateX(90deg) translateZ(0); opacity: 0; }
     }
     @keyframes deskPrevIn {
-      0% { transform: rotateX(95deg) scale(0.96); opacity: 0.2; }
-      100% { transform: rotateX(0deg) scale(1); opacity: 1; }
+      0% { transform: rotateX(88deg) translateZ(0); opacity: 0.15; }
+      100% { transform: rotateX(0deg) translateZ(0); opacity: 1; }
     }
     @keyframes bookNextOut {
-      0% { transform: rotateY(0deg); opacity: 1; }
-      55% { transform: rotateY(-68deg); opacity: 0.9; }
-      100% { transform: rotateY(-112deg); opacity: 0; }
+      0% { transform: rotateY(0deg) translateZ(0); opacity: 1; }
+      70% { transform: rotateY(-72deg) translateZ(0); opacity: 0.9; }
+      100% { transform: rotateY(-90deg) translateZ(0); opacity: 0; }
     }
     @keyframes bookPrevIn {
-      0% { transform: rotateY(-92deg); opacity: 0.2; }
-      100% { transform: rotateY(0deg); opacity: 1; }
-    }
-    @keyframes pageShadow {
-      0% { opacity: 0; }
-      50% { opacity: 1; }
-      100% { opacity: 0.4; }
-    }
-    @keyframes pageReveal {
-      0% { filter: brightness(0.94); transform: translateY(3px); }
-      100% { filter: brightness(1); transform: translateY(0); }
+      0% { transform: rotateY(-88deg) translateZ(0); opacity: 0.15; }
+      100% { transform: rotateY(0deg) translateZ(0); opacity: 1; }
     }
 
     /* Calendar page header */
@@ -1623,7 +1603,7 @@
       stage.querySelectorAll('.calendar-flip-clone').forEach(el => el.remove());
 
       if (direction === 1) {
-        // Flipping forward: clone old page on top and flip it away
+        // Flipping forward: clone old page on top and flip it away cleanly on GPU
         const clone = pageEl.cloneNode(true);
         clone.removeAttribute('id');
         clone.classList.add('calendar-flip-clone', flipMode === 'desk' ? 'flip-desk-next-out' : 'flip-book-next-out');
@@ -1631,15 +1611,12 @@
 
         currentMonthIdx = targetIdx;
         pageEl.innerHTML = buildCalendarPageHtml(currentMonthIdx);
-        pageEl.classList.remove('page-reveal');
-        void pageEl.offsetWidth;
-        pageEl.classList.add('page-reveal');
         renderMonthPills();
 
-        setTimeout(() => {
+        clone.addEventListener('animationend', () => {
           clone.remove();
           isFlipping = false;
-        }, 580);
+        }, { once: true });
       } else {
         // Flipping backward: put new page in a clone that flips back down onto old page
         currentMonthIdx = targetIdx;
@@ -1650,11 +1627,11 @@
         stage.appendChild(clone);
         renderMonthPills();
 
-        setTimeout(() => {
+        clone.addEventListener('animationend', () => {
           pageEl.innerHTML = newHtml;
           clone.remove();
           isFlipping = false;
-        }, 540);
+        }, { once: true });
       }
     }
 
@@ -1780,7 +1757,7 @@
       if (Math.abs(e.deltaY) < 12) return;
       e.preventDefault();
       const now = Date.now();
-      if (isFlipping || now - lastWheelFlipAt < 650) return;
+      if (isFlipping || now - lastWheelFlipAt < 380) return;
       lastWheelFlipAt = now;
       if (e.deltaY > 0) flipStep(1);
       else flipStep(-1);
