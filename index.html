@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>深圳 AI/B端产品经理 · 6个月转型作战台</title>
+  <title>深圳 AI/B端产品经理 · 6个月翻页作战日历</title>
   <style>
     :root {
-      --bg: #f5f7fb;
+      --bg: #f3f5fa;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --border: #e2e8f0;
@@ -24,9 +24,9 @@
       --danger-light: #fef2f2;
       --purple: #7c3aed;
       --purple-light: #f5f3ff;
-      --radius: 14px;
+      --radius: 16px;
       --radius-sm: 10px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 10px 28px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,27 +39,25 @@
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 24px 18px 64px;
+      padding: 20px 18px 64px;
     }
 
-    /* Header */
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #1d4ed8 100%);
       color: #fff;
       border-radius: 18px;
-      padding: 26px 28px;
-      margin-bottom: 20px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
-      position: relative;
-      overflow: hidden;
     }
     .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .hero-badge {
@@ -72,24 +70,12 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       color: #dbeafe;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .hero h1 {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-    }
-    .hero-sub {
-      font-size: 14px;
-      color: #cbd5e1;
-      max-width: 680px;
-    }
-    .hero-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .hero h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .hero-sub { font-size: 13px; color: #cbd5e1; max-width: 680px; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -109,48 +95,36 @@
       color: #fff;
       border-color: rgba(255, 255, 255, 0.22);
     }
-    .btn-glass:hover { background: rgba(255, 255, 255, 0.2); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #059669; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-outline:hover { background: var(--surface-2); border-color: #cbd5e1; }
-    .btn-danger-ghost {
-      background: transparent;
-      color: var(--danger);
-      padding: 4px 8px;
-      font-size: 12px;
-    }
+    .btn-danger-ghost { background: transparent; color: var(--danger); padding: 4px 8px; font-size: 12px; }
     .btn-danger-ghost:hover { background: var(--danger-light); }
 
-    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 20px;
+      gap: 12px;
+      margin-top: 16px;
     }
     .kpi-card {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 12px;
-      padding: 14px 16px;
-      backdrop-filter: blur(6px);
+      padding: 12px 14px;
     }
-    .kpi-label { font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
-    .kpi-value { font-size: 20px; font-weight: 700; color: #fff; }
-    .kpi-hint { font-size: 12px; color: #93c5fd; margin-top: 2px; }
+    .kpi-label { font-size: 12px; color: #cbd5e1; }
+    .kpi-value { font-size: 19px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .kpi-hint { font-size: 11px; color: #93c5fd; margin-top: 2px; }
     .progress-track {
-      height: 7px;
+      height: 6px;
       background: rgba(255, 255, 255, 0.2);
       border-radius: 999px;
-      margin-top: 8px;
+      margin-top: 6px;
       overflow: hidden;
     }
     .progress-fill {
@@ -164,7 +138,7 @@
     .tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       background: var(--surface);
       padding: 6px;
       border-radius: 14px;
@@ -174,12 +148,12 @@
     }
     .tab-btn {
       flex: 1;
-      min-width: 140px;
-      padding: 10px 14px;
+      min-width: 128px;
+      padding: 10px 12px;
       border: none;
       background: transparent;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
@@ -196,7 +170,462 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Cards & Layout */
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-blue { background: var(--primary-light); color: var(--primary); }
+    .pill-green { background: var(--success-light); color: #059669; }
+    .pill-amber { background: var(--warning-light); color: #d97706; }
+    .pill-purple { background: var(--purple-light); color: var(--purple); }
+    .pill-red { background: var(--danger-light); color: #dc2626; }
+
+    /* ================= 3D FLIP CALENDAR ================= */
+    .cal-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .cal-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .month-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .month-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .month-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .month-pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .flip-mode-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .flip-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .flip-mode-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Desk calendar binding + 3D stage */
+    .desk-calendar-shell {
+      position: relative;
+      padding-top: 14px;
+    }
+    .spiral-rings {
+      position: absolute;
+      top: 0;
+      left: 28px;
+      right: 28px;
+      height: 28px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .ring {
+      width: 14px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #94a3b8 0%, #e2e8f0 40%, #475569 100%);
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.25);
+      position: relative;
+    }
+    .ring::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #1e293b;
+      opacity: 0.22;
+    }
+
+    /* Paper stack shadow underneath */
+    .calendar-stage {
+      position: relative;
+      perspective: 1800px;
+      min-height: 540px;
+    }
+    .calendar-stack-back {
+      position: absolute;
+      inset: 8px -6px -10px 6px;
+      background: #e9eef7;
+      border: 1px solid #d5dfee;
+      border-radius: 18px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .calendar-stack-mid {
+      position: absolute;
+      inset: 4px -3px -5px 3px;
+      background: #f4f7fc;
+      border: 1px solid #dce4f0;
+      border-radius: 18px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .calendar-page {
+      position: relative;
+      z-index: 5;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+
+    /* Flip overlay clone */
+    .calendar-flip-clone {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+    .calendar-flip-clone::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.18) 100%);
+      opacity: 0;
+      animation: pageShadow 0.56s ease forwards;
+      pointer-events: none;
+    }
+
+    /* Desk flip (top hinge rotateX) */
+    .flip-desk-next-out {
+      transform-origin: top center;
+      animation: deskNextOut 0.56s cubic-bezier(0.42, 0, 0.2, 1) forwards;
+    }
+    .flip-desk-prev-in {
+      transform-origin: top center;
+      animation: deskPrevIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Book flip (left/right rotateY) */
+    .flip-book-next-out {
+      transform-origin: left center;
+      animation: bookNextOut 0.56s cubic-bezier(0.42, 0, 0.2, 1) forwards;
+    }
+    .flip-book-prev-in {
+      transform-origin: left center;
+      animation: bookPrevIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-reveal {
+      animation: pageReveal 0.42s ease forwards;
+    }
+
+    @keyframes deskNextOut {
+      0% { transform: rotateX(0deg) scale(1); opacity: 1; }
+      55% { transform: rotateX(68deg) scale(0.98); opacity: 0.92; }
+      100% { transform: rotateX(115deg) scale(0.95); opacity: 0; }
+    }
+    @keyframes deskPrevIn {
+      0% { transform: rotateX(95deg) scale(0.96); opacity: 0.2; }
+      100% { transform: rotateX(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes bookNextOut {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      55% { transform: rotateY(-68deg); opacity: 0.9; }
+      100% { transform: rotateY(-112deg); opacity: 0; }
+    }
+    @keyframes bookPrevIn {
+      0% { transform: rotateY(-92deg); opacity: 0.2; }
+      100% { transform: rotateY(0deg); opacity: 1; }
+    }
+    @keyframes pageShadow {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+    @keyframes pageReveal {
+      0% { filter: brightness(0.94); transform: translateY(3px); }
+      100% { filter: brightness(1); transform: translateY(0); }
+    }
+
+    /* Calendar page header */
+    .cal-page-head {
+      padding: 22px 22px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(180deg, #fafcff 0%, #ffffff 100%);
+    }
+    .cal-month-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cal-month-big {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .cal-year-small {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .cal-nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cal-nav-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .cal-nav-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    .cal-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .cal-phase-banner {
+      padding: 10px 22px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .phase-bg-p1 { background: #eff6ff; color: #1e40af; }
+    .phase-bg-p2 { background: #f5f3ff; color: #5b21b6; }
+    .phase-bg-p3 { background: #fffbeb; color: #92400e; }
+    .phase-bg-p4 { background: #ecfdf5; color: #065f46; }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      padding: 10px 14px 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .cal-weekday {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      padding: 12px 14px 18px;
+    }
+    .cal-cell {
+      min-height: 78px;
+      border-radius: 11px;
+      border: 1px solid #edf2f7;
+      padding: 7px 7px 6px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .cal-cell:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
+    }
+    .cal-cell.other-month {
+      opacity: 0.35;
+      background: #f8fafc;
+    }
+    .cal-cell.selected {
+      border-color: var(--primary);
+      background: #f0f7ff;
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.18);
+    }
+    .cal-cell.is-today {
+      border-color: #ef4444;
+    }
+    .cal-cell.checked-day {
+      background: #f2fdf7;
+      border-color: #86efac;
+    }
+    .cal-cell.selected.checked-day {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.2);
+    }
+
+    .cal-cell-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+    .cal-day-num {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .cal-cell.is-today .cal-day-num {
+      background: #ef4444;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .cal-week-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .tag-p1 { background: #dbeafe; color: #1d4ed8; }
+    .tag-p2 { background: #ede9fe; color: #6d28d9; }
+    .tag-p3 { background: #fef3c7; color: #b45309; }
+    .tag-p4 { background: #d1fae5; color: #047857; }
+
+    .cal-milestone {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 2px 5px;
+      border-radius: 5px;
+      margin-top: 4px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .ms-p1 { background: #eff6ff; color: #1d4ed8; border-left: 2.5px solid #2563eb; }
+    .ms-p2 { background: #f5f3ff; color: #6d28d9; border-left: 2.5px solid #7c3aed; }
+    .ms-p3 { background: #fffbeb; color: #b45309; border-left: 2.5px solid #f59e0b; }
+    .ms-p4 { background: #ecfdf5; color: #047857; border-left: 2.5px solid #10b981; }
+
+    .cal-cell-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      min-height: 14px;
+    }
+    .cal-dot-row { display: flex; gap: 4px; align-items: center; }
+    .dot-check {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--success);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dot-note {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    /* Right Day Detail Panel */
+    .day-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+    }
+    .day-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .day-panel-date { font-size: 20px; font-weight: 800; }
+    .day-panel-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    .cal-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      padding: 0 6px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+    /* Shared Cards & Lists */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -213,99 +642,7 @@
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .card-title {
-      font-size: 17px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .pill-blue { background: var(--primary-light); color: var(--primary); }
-    .pill-green { background: var(--success-light); color: #059669; }
-    .pill-amber { background: var(--warning-light); color: #d97706; }
-    .pill-purple { background: var(--purple-light); color: var(--purple); }
-    .pill-red { background: var(--danger-light); color: #dc2626; }
-
-    /* Filter bar */
-    .filter-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filter-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-    .filter-pill.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-
-    /* Phase & Week */
-    .phase-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .phase-header {
-      padding: 16px 20px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .phase-title { font-size: 16px; font-weight: 700; }
-    .phase-goal { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-    .phase-meta { display: flex; align-items: center; gap: 10px; }
-    .phase-body { padding: 16px 20px; }
-
-    .week-block {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      background: #fff;
-      transition: border-color 0.2s;
-    }
-    .week-block.current-week {
-      border-color: var(--primary);
-      background: #f8fbff;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
-    }
-    .week-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .week-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .card-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
     .task-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .task-item {
@@ -322,32 +659,87 @@
     .task-item input[type="checkbox"] {
       width: 17px;
       height: 17px;
-      margin-top: 3px;
+      margin-top: 2px;
       accent-color: var(--primary);
       cursor: pointer;
       flex-shrink: 0;
     }
-    .task-text { font-size: 14px; color: var(--text); flex: 1; }
+    .task-text { font-size: 13.5px; color: var(--text); flex: 1; }
     .task-item.done .task-text { text-decoration: line-through; color: var(--text-muted); }
 
-    .week-note {
-      margin-top: 10px;
+    .note-box {
       width: 100%;
-      min-height: 46px;
-      padding: 8px 10px;
+      min-height: 76px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       font-family: inherit;
       font-size: 13px;
       color: var(--text);
-      background: #fff;
+      background: var(--surface-2);
       resize: vertical;
+      margin-top: 6px;
     }
-    .week-note:focus { outline: none; border-color: var(--primary); }
+    .note-box:focus { outline: none; border-color: var(--primary); background: #fff; }
 
+    /* Phase & Week List (Tab 2) */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .filter-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .phase-header {
+      padding: 14px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .phase-title { font-size: 15.5px; font-weight: 700; }
+    .phase-goal { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+    .phase-body { padding: 14px 18px; }
+    .week-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .week-block.current-week {
+      border-color: var(--primary);
+      background: #f8fbff;
+    }
+    .week-name { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
     .gate-box {
-      margin-top: 12px;
-      padding: 10px 14px;
+      margin-top: 10px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: var(--success-light);
       border: 1px solid #a7f3d0;
@@ -369,7 +761,7 @@
       color: var(--text-secondary);
       margin-bottom: 4px;
     }
-    .field input, .field select, .field textarea {
+    .field input, .field select {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--border);
@@ -378,10 +770,7 @@
       font-family: inherit;
       background: #fff;
     }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--primary); }
 
     .stat-row {
       display: grid;
@@ -390,7 +779,7 @@
       margin-bottom: 16px;
     }
     .stat-box {
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
@@ -400,76 +789,23 @@
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th {
-      background: var(--surface-2);
-      color: var(--text-secondary);
-      font-weight: 600;
-      white-space: nowrap;
-    }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
 
-    /* Two-column grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .callout { padding: 12px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; }
+    .callout-info { background: var(--primary-light); color: #1e40af; border: 1px solid #bfdbfe; }
+    .callout-warn { background: var(--warning-light); color: #92400e; border: 1px solid #fde68a; }
 
-    /* Timer */
     .timer-display {
       font-size: 46px;
       font-weight: 800;
-      letter-spacing: 0.04em;
       color: var(--primary);
       text-align: center;
       margin: 12px 0;
       font-variant-numeric: tabular-nums;
     }
-    .timer-controls {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .checkin-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin-top: 12px;
-    }
-    .day-cell {
-      aspect-ratio: 1;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      cursor: pointer;
-      background: var(--surface-2);
-    }
-    .day-cell.checked {
-      background: var(--success);
-      color: #fff;
-      border-color: var(--success);
-      font-weight: 700;
-    }
-
-    .callout {
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-    .callout-info { background: var(--primary-light); color: #1e40af; border: 1px solid #bfdbfe; }
-    .callout-warn { background: var(--warning-light); color: #92400e; border: 1px solid #fde68a; }
+    .timer-controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
     .toast {
       position: fixed;
@@ -489,25 +825,30 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 860px) {
+    @media (max-width: 960px) {
+      .cal-workspace { grid-template-columns: 1fr; }
+      .day-panel { position: static; }
+    }
+    @media (max-width: 720px) {
       .kpi-grid, .stat-row { grid-template-columns: repeat(2, 1fr); }
       .grid-2, .form-grid { grid-template-columns: 1fr; }
-      .hero { padding: 20px; }
-      .hero h1 { font-size: 20px; }
+      .cal-cell { min-height: 62px; padding: 5px; }
+      .cal-milestone { display: none; }
+      .spiral-rings { left: 14px; right: 14px; }
+      .hero { padding: 18px; }
+      .hero h1 { font-size: 19px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Hero Dashboard -->
+    <!-- Hero -->
     <section class="hero">
       <div class="hero-top">
         <div>
-          <div class="hero-badge">🎯 深圳转型作战台 · 2027年1月 — 2027年6月</div>
+          <div class="hero-badge">📅 深圳转型 3D 翻页作战台 · 2026年12月 — 2027年6月</div>
           <h1>从算法交付 → 深圳 AI / B端技术产品经理</h1>
-          <p class="hero-sub">
-            战略节奏：市场校准前置（W1-4） → 基于 LEINS_V1 在职借壳生蛋（W5-10） → 金三银四试水（W11-16） → 满一年主力收割（W17-24）
-          </p>
+          <p class="hero-sub">支持点击翻页、键盘 ←/→ 翻页与手机滑动翻页；每日打卡与周任务双向同步，自动本地保存。</p>
         </div>
         <div class="hero-actions">
           <button class="btn btn-glass" onclick="exportData()">导出进度 JSON</button>
@@ -525,84 +866,101 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">主攻赛道（深圳）</div>
-          <div class="kpi-value" style="font-size:16px;margin-top:3px;">仿真/工具链 + B端 AI</div>
-          <div class="kpi-hint">吃透 LEINS_V1 底牌，避开纯平台硬碰硬</div>
+          <div class="kpi-value" style="font-size:15.5px;margin-top:4px;">仿真/工具链 + B端 AI</div>
+          <div class="kpi-hint">吃透 LEINS_V1 底牌 · 务实切入</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">务实薪资锚点</div>
           <div class="kpi-value">15–22 万</div>
-          <div class="kpi-hint">表现好冲 22–24 万 · 首跳先拿正经 PM Title</div>
+          <div class="kpi-hint">表现好冲 22–24 万 · 首跳拿正经 PM Title</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">已摸底深圳 JD / 打卡</div>
+          <div class="kpi-label">已收录深圳 JD / 累计打卡</div>
           <div class="kpi-value"><span id="heroJdCount">0</span> 个 · <span id="heroCheckinCount">0</span> 天</div>
-          <div class="kpi-hint">本周目标：收齐 25–30 个深圳真实 JD</div>
+          <div class="kpi-hint">第 1 周目标：收齐 25–30 个深圳 JD</div>
         </div>
       </div>
     </section>
 
-    <!-- Navigation Tabs -->
+    <!-- Tabs -->
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="roadmap">📅 24周作战路线图</button>
+      <button class="tab-btn active" data-tab="calendar">📅 3D 翻页日历</button>
+      <button class="tab-btn" data-tab="roadmap">📋 24周任务总览</button>
       <button class="tab-btn" data-tab="jd">🔍 深圳 JD 摸底库</button>
       <button class="tab-btn" data-tab="leins">🤖 LEINS_V1 AI 借壳方案</button>
-      <button class="tab-btn" data-tab="daily">⏱️ 每日45分钟打卡 & 避坑</button>
+      <button class="tab-btn" data-tab="daily">⏱️ 45分钟专注 & 避坑</button>
     </nav>
 
-    <!-- TAB 1: Roadmap -->
-    <section id="tab-roadmap" class="tab-panel active">
+    <!-- TAB 1: 3D Flip Calendar -->
+    <section id="tab-calendar" class="tab-panel active">
+      <div class="cal-toolbar">
+        <div class="month-pills" id="monthPills"></div>
+        <div class="flip-mode-toggle" title="切换翻页动画风格">
+          <button class="flip-mode-btn active" id="modeDeskBtn" onclick="setFlipMode('desk')">📆 台历向上掀页</button>
+          <button class="flip-mode-btn" id="modeBookBtn" onclick="setFlipMode('book')">📖 书页左右翻动</button>
+        </div>
+      </div>
+
+      <div class="cal-workspace">
+        <!-- Left: 3D Flip Desk Calendar -->
+        <div>
+          <div class="desk-calendar-shell">
+            <div class="spiral-rings" id="spiralRings"></div>
+            <div class="calendar-stage" id="calendarStage">
+              <div class="calendar-stack-back"></div>
+              <div class="calendar-stack-mid"></div>
+              <div class="calendar-page" id="calendarPage"></div>
+            </div>
+          </div>
+
+          <div class="cal-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;"></span>阶段一：市场校准 (W1-4)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#7c3aed;"></span>阶段二：AI借壳生蛋 (W5-10)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>阶段三：金三银四试水 (W11-16)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>阶段四：满一年收割 (W17-24)</span>
+            <span class="legend-item"><span class="dot-check">✓</span>已打卡</span>
+            <span class="legend-item"><span class="dot-note"></span>有随手记</span>
+          </div>
+        </div>
+
+        <!-- Right: Selected Day Detail Panel -->
+        <aside class="day-panel" id="dayPanel"></aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: Roadmap List -->
+    <section id="tab-roadmap" class="tab-panel">
       <div class="filter-bar">
         <div class="filter-pills">
           <button class="filter-pill active" onclick="setRoadmapFilter('all', this)">全部阶段</button>
-          <button class="filter-pill" onclick="setRoadmapFilter('p1', this)">阶段一 · 市场校准 (W1-4)</button>
-          <button class="filter-pill" onclick="setRoadmapFilter('p2', this)">阶段二 · AI借壳生蛋 (W5-10)</button>
-          <button class="filter-pill" onclick="setRoadmapFilter('p3', this)">阶段三 · 金三银四试水 (W11-16)</button>
-          <button class="filter-pill" onclick="setRoadmapFilter('p4', this)">阶段四 · 满一年收割 (W17-24)</button>
+          <button class="filter-pill" onclick="setRoadmapFilter('p1', this)">阶段一 (W1-4)</button>
+          <button class="filter-pill" onclick="setRoadmapFilter('p2', this)">阶段二 (W5-10)</button>
+          <button class="filter-pill" onclick="setRoadmapFilter('p3', this)">阶段三 (W11-16)</button>
+          <button class="filter-pill" onclick="setRoadmapFilter('p4', this)">阶段四 (W17-24)</button>
           <button class="filter-pill" onclick="setRoadmapFilter('todo', this)">仅看未完成</button>
         </div>
-        <div style="font-size:13px;color:var(--text-muted);">所有勾选与复盘笔记自动保存至浏览器本地</div>
+        <div style="font-size:12.5px;color:var(--text-muted);">与翻页日历中的周任务实时同步</div>
       </div>
       <div id="roadmapContainer"></div>
     </section>
 
-    <!-- TAB 2: Shenzhen JD Tracker -->
+    <!-- TAB 3: Shenzhen JD Tracker -->
     <section id="tab-jd" class="tab-panel">
       <div class="callout callout-info">
-        <strong>第 1 周核心行动：</strong>打开 Boss 直聘 / 脉脉 / 猎聘（城市选<strong>深圳</strong>），围绕 3 条赛道收集 25–30 个近期活跃岗位，只记公司、薪资、年限和核心硬门槛。用真实市场数据代替空想。
+        <strong>第 1 周核心行动：</strong>打开 Boss 直聘 / 脉脉 / 猎聘（城市选<strong>深圳</strong>），围绕 3 条赛道收集 25–30 个近期活跃岗位，只记公司、薪资、年限和核心硬门槛。
       </div>
-
       <div class="stat-row">
-        <div class="stat-box">
-          <div class="label">已收录深圳 JD</div>
-          <div class="val" id="jdTotal">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">仿真/工具链/无人系统</div>
-          <div class="val" id="jdSimCount">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">B端 AI 应用/解决方案</div>
-          <div class="val" id="jdB2bCount">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">AI 平台冲刺线</div>
-          <div class="val" id="jdPlatCount">0</div>
-        </div>
+        <div class="stat-box"><div class="label">已收录深圳 JD</div><div class="val" id="jdTotal">0</div></div>
+        <div class="stat-box"><div class="label">仿真/工具链/无人系统</div><div class="val" id="jdSimCount">0</div></div>
+        <div class="stat-box"><div class="label">B端 AI 应用/解决方案</div><div class="val" id="jdB2bCount">0</div></div>
+        <div class="stat-box"><div class="label">AI 平台冲刺线</div><div class="val" id="jdPlatCount">0</div></div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">录入深圳目标岗位 JD</div>
-        </div>
+        <div class="card-header"><div class="card-title">录入深圳目标岗位 JD</div></div>
         <div class="form-grid">
-          <div class="field">
-            <label>公司名称</label>
-            <input id="jdCompany" placeholder="例如：大疆 / 顺丰科技 / 金蝶 / 某出海AI" />
-          </div>
-          <div class="field">
-            <label>岗位名称</label>
-            <input id="jdRole" placeholder="例如：仿真工具链产品经理 / B端AI产品" />
-          </div>
+          <div class="field"><label>公司名称</label><input id="jdCompany" placeholder="例如：大疆 / 顺丰科技 / 金蝶" /></div>
+          <div class="field"><label>岗位名称</label><input id="jdRole" placeholder="例如：仿真工具链产品经理 / B端AI产品" /></div>
           <div class="field">
             <label>所属赛道</label>
             <select id="jdTrack">
@@ -611,47 +969,30 @@
               <option value="plat">AI 平台冲刺线</option>
             </select>
           </div>
-          <div class="field">
-            <label>薪资范围（月薪/年包）</label>
-            <input id="jdSalary" placeholder="例如：16-22K·14薪" />
-          </div>
-          <div class="field">
-            <label>年限要求</label>
-            <input id="jdExp" placeholder="例如：1-3年 / 不限 / 3-5年" />
-          </div>
+          <div class="field"><label>薪资范围</label><input id="jdSalary" placeholder="例如：16-22K·14薪" /></div>
+          <div class="field"><label>年限要求</label><input id="jdExp" placeholder="例如：1-3年 / 不限 / 3-5年" /></div>
           <div class="field">
             <label>匹配度评估</label>
             <select id="jdFit">
               <option value="高">高（重点冲）</option>
               <option value="中">中（补齐AI项后投）</option>
-              <option value="低">低（卡年限/摸底参考）</option>
+              <option value="低">低（卡年限/参考）</option>
             </select>
           </div>
         </div>
         <div class="field" style="margin-bottom:12px;">
-          <label>核心硬门槛 & 备注（只写最关键的 2 条要求）</label>
-          <input id="jdReq" placeholder="例如：要求懂地图/轨迹调度或B端复杂表单；加分项为熟悉RAG/Agent评估" />
+          <label>核心硬门槛 & 备注</label>
+          <input id="jdReq" placeholder="只记最核心的 2 条要求，方便横向对比" />
         </div>
         <button class="btn btn-primary" onclick="addJd()">+ 添加到摸底库</button>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <div class="card-title">深圳 JD 摸底清单</div>
-          <span style="font-size:12px;color:var(--text-muted);">建议满 10 条后按赛道对比硬门槛</span>
-        </div>
+        <div class="card-header"><div class="card-title">深圳 JD 摸底清单</div></div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>公司 & 岗位</th>
-                <th>赛道</th>
-                <th>薪资</th>
-                <th>年限</th>
-                <th>核心硬门槛</th>
-                <th>匹配度</th>
-                <th>操作</th>
-              </tr>
+              <tr><th>公司 & 岗位</th><th>赛道</th><th>薪资</th><th>年限</th><th>核心硬门槛</th><th>匹配度</th><th>操作</th></tr>
             </thead>
             <tbody id="jdTableBody"></tbody>
           </table>
@@ -659,89 +1000,58 @@
       </div>
     </section>
 
-    <!-- TAB 3: LEINS_V1 AI Module & Eval -->
+    <!-- TAB 4: LEINS_V1 AI Module -->
     <section id="tab-leins" class="tab-panel">
       <div class="callout callout-warn">
-        <strong>执行时间提醒：</strong>本模块属于<strong>第 5～10 周（2027年2月—3月中）</strong>任务。前 4 周请专注深圳 JD 摸底与现有简历重构，不必提前焦虑。
+        <strong>执行时间提醒：</strong>本模块属于<strong>第 5～10 周（2027年2月—3月中）</strong>任务，可在翻页日历切换到 2 月查看对应节点。
       </div>
-
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
             <div class="card-title">场景 1：自然语言生成航线 (NL2Route)</div>
-            <span class="pill pill-blue">Function Calling + 规则兜底</span>
+            <span class="pill pill-blue">Function Calling + 掩码兜底</span>
           </div>
-          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">
-            用中文描述试验意图 → Dify 大模型输出符合格式的 <strong>route_plan.json</strong> → 经仓库现成的 <strong>world_ocean_mask_1km.tif</strong> 校验防落陆地 → 回填海图人工确认后生成真值。
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;">
+            用中文描述试验意图 → Dify 输出 <strong>route_plan.json</strong> → 经仓库现成的 <strong>world_ocean_mask_1km.tif</strong> 拦截陆地非法航点 → 回填海图人工确认后生成真值。
           </p>
-          <ul style="font-size:13px;color:var(--text);padding-left:18px;display:flex;flex-direction:column;gap:6px;">
-            <li><strong>面试考点：</strong>Prompt 约束、Few-shot 样例、JSON Schema 校验、Human-in-the-loop</li>
-            <li><strong>防幻觉亮点：</strong>大模型不擅长空间地理边界，用确定性海洋掩码拦截非法航点</li>
-            <li><strong>落地方式：</strong>Dify 拖 3 个方块跑通，不改 C++ 后端</li>
+          <ul style="font-size:13px;padding-left:18px;display:flex;flex-direction:column;gap:5px;">
+            <li>核心考点：Prompt、Few-shot、Schema 校验、Human-in-the-loop</li>
+            <li>落地成本：Dify 拖 3 个方块跑通，不改 C++ 后端</li>
           </ul>
         </div>
-
         <div class="card">
           <div class="card-header">
             <div class="card-title">场景 2：排错知识库 & 误差报告助手</div>
             <span class="pill pill-purple">RAG + 确定性指标解读</span>
           </div>
-          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">
-            将 <strong>D:\LEINS_V1\docs</strong> 现成的排错报告与操作手册拖入 Dify 知识库 → 上传批量仿真的 <strong>analysis_metrics.json</strong> → 输出对比摘要 + 疑似异常归因 + 排查建议草稿。
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;">
+            将 <strong>D:\LEINS_V1\docs</strong> 排错文档拖入 Dify 知识库 → 上传 <strong>analysis_metrics.json</strong> → 输出对比摘要 + 异常归因 + 排查建议草稿。
           </p>
-          <ul style="font-size:13px;color:var(--text);padding-left:18px;display:flex;flex-direction:column;gap:6px;">
-            <li><strong>面试考点：</strong>Chunk Size、Top K、Recall@K、Faithfulness（忠实度）</li>
-            <li><strong>防幻觉亮点：</strong>数值统计由程序算好，LLM 只做归因检索与文本总结</li>
-            <li><strong>落地方式：</strong>Dify 网页上传 10 篇 .md 文档，15 分钟即可对话</li>
+          <ul style="font-size:13px;padding-left:18px;display:flex;flex-direction:column;gap:5px;">
+            <li>核心考点：Chunk Size、Top K、Recall@K、Faithfulness</li>
+            <li>落地成本：Dify 网页上传 10 篇 .md，15 分钟跑通</li>
           </ul>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">小白版指标计算器（填 Excel 实测数据 → 自动算简历数字）</div>
-          <span class="pill pill-green">小学除法 · 自动对比 V1 vs V2</span>
+          <div class="card-title">小白版指标计算器（填 Excel 实测数 → 自动算简历数字）</div>
+          <span class="pill pill-green">V1 vs V2 自动对比</span>
         </div>
         <div class="form-grid">
-          <div class="field">
-            <label>迭代版本名</label>
-            <input id="evVersion" placeholder="例如：V1 初始版 / V2 加Few-shot+调Chunk" />
-          </div>
-          <div class="field">
-            <label>测试总题数 (N)</label>
-            <input id="evTotal" type="number" min="1" value="30" />
-          </div>
-          <div class="field">
-            <label>JSON格式/物理合规数</label>
-            <input id="evValid" type="number" min="0" value="20" />
-          </div>
-          <div class="field">
-            <label>RAG 捞对文档数 (Top K)</label>
-            <input id="evRecall" type="number" min="0" value="22" />
-          </div>
-          <div class="field">
-            <label>无瞎编/忠实回答数</label>
-            <input id="evFaith" type="number" min="0" value="25" />
-          </div>
-          <div class="field">
-            <label>Dify 日志平均耗时 / Token</label>
-            <input id="evCost" placeholder="例如：2.3s / 1250 tokens" />
-          </div>
+          <div class="field"><label>迭代版本名</label><input id="evVersion" placeholder="例如：V1 初始版 / V2 调优版" /></div>
+          <div class="field"><label>测试总题数 (N)</label><input id="evTotal" type="number" min="1" value="30" /></div>
+          <div class="field"><label>JSON格式/物理合规数</label><input id="evValid" type="number" min="0" value="20" /></div>
+          <div class="field"><label>RAG 捞对文档数</label><input id="evRecall" type="number" min="0" value="22" /></div>
+          <div class="field"><label>无瞎编/忠实回答数</label><input id="evFaith" type="number" min="0" value="25" /></div>
+          <div class="field"><label>Dify 日志耗时 / Token</label><input id="evCost" placeholder="例如：2.3s / 1250 tokens" /></div>
         </div>
         <button class="btn btn-primary" onclick="addEvalRecord()">+ 计算并记录本轮评测</button>
-
-        <div class="table-wrap" style="margin-top:16px;">
+        <div class="table-wrap" style="margin-top:14px;">
           <table>
             <thead>
-              <tr>
-                <th>版本</th>
-                <th>测试题数</th>
-                <th>合规率</th>
-                <th>Recall@K</th>
-                <th>Faithfulness</th>
-                <th>延迟 / Token</th>
-                <th>操作</th>
-              </tr>
+              <tr><th>版本</th><th>题数</th><th>合规率</th><th>Recall@K</th><th>Faithfulness</th><th>延迟 / Token</th><th>操作</th></tr>
             </thead>
             <tbody id="evalTableBody"></tbody>
           </table>
@@ -749,13 +1059,13 @@
       </div>
     </section>
 
-    <!-- TAB 4: Daily Focus & Headhunter Notes -->
+    <!-- TAB 5: Daily Focus & Headhunter Notes -->
     <section id="tab-daily" class="tab-panel">
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
             <div class="card-title">⏱️ 每日 45 分钟专注交付计时器</div>
-            <span class="pill pill-blue">只做交付物 · 禁刷泛课程</span>
+            <span class="pill pill-blue">完成后自动在日历打卡</span>
           </div>
           <div class="timer-display" id="timerDisplay">45:00</div>
           <div class="timer-controls">
@@ -769,35 +1079,12 @@
         </div>
 
         <div class="card">
-          <div class="card-header">
-            <div class="card-title">✅ 近 28 天打卡记录</div>
-            <button class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="toggleTodayCheckin()">今日打卡 / 取消</button>
-          </div>
-          <p style="font-size:13px;color:var(--text-secondary);">点击任意日期格子可补签或取消打卡，持续追踪执行惯性。</p>
-          <div class="checkin-grid" id="checkinGrid"></div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">💪 你的真实底牌（不贬低）</div>
-          </div>
+          <div class="card-header"><div class="card-title">⚠️ 猎头红线备忘（客观、防穿帮）</div></div>
           <ul style="font-size:13px;color:var(--text-secondary);padding-left:18px;display:flex;flex-direction:column;gap:8px;">
-            <li><strong>复杂 B 端工程交付手感</strong>：6 轮甲方沟通 + 需求规格书/设计报告/测试报告/说明书 4 套正规交付文档。</li>
-            <li><strong>强对口深圳特色产业</strong>：海图航线、多样本批量统计、双 Web 平台控制面/监视面交互，极度贴合深圳仿真、无人系统、工业软件赛道。</li>
-            <li><strong>理工科硕士 + 算法岗 Title</strong>：帮助通过看重技术理解力的初筛，且懂开发边界、和研发沟通不虚。</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">⚠️ 猎头红线提醒（不吹牛、防穿帮）</div>
-          </div>
-          <ul style="font-size:13px;color:var(--text-secondary);padding-left:18px;display:flex;flex-direction:column;gap:8px;">
-            <li><strong>划清主导边界</strong>：不把原有运动学内核/DDS 资产包揽成自己写的，重点讲清自己主导的需求定义、交互与交付验收。</li>
-            <li><strong>承认单客户局限</strong>：不硬吹商业化增长，坦诚是定制仿真交付，并通过 W5-10 的 AI 模块展示标准化产品思维。</li>
-            <li><strong>稳住工龄节点</strong>：尽量在现岗位干满 1 年再离职，避免首份工作不满一年跨岗触发 HR 稳定性预警。</li>
+            <li><strong>划清主导边界</strong>：讲清自己在 LEINS_V1 主导的需求沟通、海图交互、规格书与交付，不硬吹原有底层架构。</li>
+            <li><strong>坦诚单客户局限</strong>：不硬编商业增长指标，用 W5-10 的 Dify + Excel 实测补齐标准化产品与评测思维。</li>
+            <li><strong>稳住工龄节点</strong>：尽量干满 1 年再离职，避开“第一份工作不满一年跨岗”的稳定性扣分。</li>
+            <li><strong>务实谈薪</strong>：深圳首跳 15–22 万稳健、22–24 万冲刺，拿到正经 PM Title 比当期多 2K 更重要。</li>
           </ul>
         </div>
       </div>
@@ -808,17 +1095,51 @@
 
   <script>
     const STORAGE_KEY = 'sz_ai_pm_plan_v1';
+    const TODAY_KEY = '2026-12-26';
+
+    // Calendar months: 2026-12 through 2027-06
+    const PLAN_MONTHS = [
+      { year: 2026, month: 12, label: '2026.12', phaseId: 'p1', banner: '🚀 启动月 · 第 1 周深圳 JD 摸底正式开启' },
+      { year: 2027, month: 1,  label: '2027.01', phaseId: 'p1', banner: '阶段一：深圳 JD 摸底 → LEINS_V1 简历重构 → 圈内人摸底' },
+      { year: 2027, month: 2,  label: '2027.02', phaseId: 'p2', banner: '阶段二：基于 LEINS_V1 用 Dify 跑通 AI 助手 + 输出 PRD' },
+      { year: 2027, month: 3,  label: '2027.03', phaseId: 'p3', banner: '阶段二收尾(评测表) → 3月中进入阶段三：金三银四试水投递' },
+      { year: 2027, month: 4,  label: '2027.04', phaseId: 'p3', banner: '阶段三：复盘前 5 场真实面试 + 压轴精简作品集' },
+      { year: 2027, month: 5,  label: '2027.05', phaseId: 'p4', banner: '阶段四：满一年窗口主力投递（内推优先，冲刺深圳核心名单）' },
+      { year: 2027, month: 6,  label: '2027.06', phaseId: 'p4', banner: '阶段四收官：终面谈薪、比对 Offer、武汉→深圳入职交接' }
+    ];
+
+    // Milestones mapped to YYYY-MM-DD
+    const MILESTONES = {
+      '2026-12-26': { text: '🚀 计划启动 · W1 刷深圳JD', phase: 'p1' },
+      '2027-01-03': { text: '收齐 25–30 个深圳 JD', phase: 'p1' },
+      '2027-01-10': { text: '产出 V1 产品化简历', phase: 'p1' },
+      '2027-01-17': { text: '拆解 Dify + 1款标杆产品', phase: 'p1' },
+      '2027-01-24': { text: '✅ 阶段一验收：简历摸底', phase: 'p1' },
+      '2027-02-01': { text: '🤖 阶段二：Dify 跑通 RAG', phase: 'p2' },
+      '2027-02-14': { text: '跑通 NL2Route + 吃透7词', phase: 'p2' },
+      '2027-02-28': { text: '输出 LEINS AI 规范 PRD', phase: 'p2' },
+      '2027-03-14': { text: '✅ 阶段二验收：30题实测+V2简历', phase: 'p2' },
+      '2027-03-15': { text: '🔥 金三银四：第一波试水投递', phase: 'p3' },
+      '2027-04-05': { text: '复盘前 5 场面试 + 20题话术', phase: 'p3' },
+      '2027-04-25': { text: '✅ 阶段三验收：15页精简作品集', phase: 'p3' },
+      '2027-05-01': { text: '🎯 阶段四：满一年主力内推冲刺', phase: 'p4' },
+      '2027-05-31': { text: '锁定 2+ 个深圳复面/终面', phase: 'p4' },
+      '2027-06-20': { text: '比对 Offer 谈薪与离职交接', phase: 'p4' },
+      '2027-06-30': { text: '🎉 阶段四收官：落地深圳', phase: 'p4' }
+    };
 
     const DEFAULT_ROADMAP = [
       {
         id: 'p1',
         title: '第一阶段：市场校准与简历起稿',
-        period: '第 1～4 周 · 2027年1月',
+        period: '第 1～4 周 · 2026年12月底—2027年1月',
         goal: '用 1 个月摸清深圳真实门槛，彻底告别真空自学。',
         gate: '手里有 1 份深圳真实 JD 门槛表 + 1 份产品化 V1 简历，明确主攻赛道。',
         weeks: [
           {
             id: 'w1',
+            tag: 'W1',
+            start: '2026-12-26', end: '2027-01-03',
             name: '第 1 周（本周）｜深圳真实 JD 摸底',
             isCurrent: true,
             tasks: [
@@ -830,25 +1151,31 @@
           },
           {
             id: 'w2',
+            tag: 'W2',
+            start: '2027-01-04', end: '2027-01-10',
             name: '第 2 周｜LEINS_V1 项目“产品化”重构',
             tasks: [
-              { id: 't2_1', text: '清晰划定 LEINS_V1 中自己真正主导的部分（需求沟通、海图交互、规格文档、测试交付）与原有底层资产边界' },
-              { id: 't2_2', text: '按“业务痛点 → 需求抽象 → 交互与流程设计 → 交付验收”重写简历项目经历（V1版）' }
+              { id: 't2_1', text: '清晰划定 LEINS_V1 中自己真正主导的部分与原有底层资产边界' },
+              { id: 't2_2', text: '按“业务痛点 → 需求抽象 → 交互与流程设计 → 交付验收”重写 V1 产品简历' }
             ]
           },
           {
             id: 'w3',
+            tag: 'W3',
+            start: '2027-01-11', end: '2027-01-17',
             name: '第 3 周｜定向拆解 2 款强相关产品',
             tasks: [
-              { id: 't3_1', text: '拆解 Dify（企业级工作流与知识库）：只看业务流编排、权限和效果调试体验' },
-              { id: 't3_2', text: '拆解 1 款深圳目标赛道标杆产品（如金蝶云苍穹 AI / 无人系统地面站/任务规划软件）' }
+              { id: 't3_1', text: '拆解 Dify（企业级工作流与知识库）：只看业务流编排、权限与调试体验' },
+              { id: 't3_2', text: '拆解 1 款深圳目标赛道标杆产品（如金蝶云苍穹 AI / 无人系统地面站）' }
             ]
           },
           {
             id: 'w4',
+            tag: 'W4',
+            start: '2027-01-18', end: '2027-01-31',
             name: '第 4 周｜春节前小范围简历摸底',
             tasks: [
-              { id: 't4_1', text: '找 1–2 位深圳在职 B端/AI 产品或猎头审阅 V1 简历，确认初筛硬伤并锁定下阶段补短板清单' }
+              { id: 't4_1', text: '找 1–2 位深圳在职 B端/AI 产品或猎头审阅 V1 简历，确认初筛硬伤并定下阶段重点' }
             ]
           }
         ]
@@ -862,27 +1189,33 @@
         weeks: [
           {
             id: 'w5_6',
+            tag: 'W5-6',
+            start: '2027-02-01', end: '2027-02-14',
             name: '第 5～6 周｜Dify 零代码跑通 LEINS 智能助手',
             tasks: [
-              { id: 't5_1', text: '在 Dify 上传 D:\\LEINS_V1\\docs 中 8–10 篇排错文档，15 分钟跑通「文档排错 RAG 助手」（场景 2）' },
-              { id: 't5_2', text: '用 Dify 3 个方块跑通「自然语言生成 route_plan.json」（场景 1）' },
+              { id: 't5_1', text: '在 Dify 上传 D:\\LEINS_V1\\docs 中 8–10 篇排错文档，15 分钟跑通「文档排错 RAG 助手」' },
+              { id: 't5_2', text: '用 Dify 3 个方块跑通「自然语言生成 route_plan.json」' },
               { id: 't5_3', text: '结合 Demo 用大白话讲透 7 个必考词：LLM、Prompt、Embedding、RAG、Function Calling、Workflow、Agent' }
             ]
           },
           {
             id: 'w7_8',
+            tag: 'W7-8',
+            start: '2027-02-15', end: '2027-02-28',
             name: '第 7～8 周｜在职原型落地 + 输出规范 PRD',
             tasks: [
               { id: 't7_1', text: '争取将助手作为团队内部提效或给甲方的演示原型跑起来，收集真实使用反馈' },
-              { id: 't7_2', text: '输出 1 份规范 PRD（含交互流程、world_ocean_mask_1km.tif 陆地拦截兜底、异常降级与验收标准）' }
+              { id: 't7_2', text: '输出 1 份规范 PRD（含交互流程、world_ocean_mask_1km.tif 陆地拦截兜底与验收标准）' }
             ]
           },
           {
             id: 'w9_10',
+            tag: 'W9-10',
+            start: '2027-03-01', end: '2027-03-14',
             name: '第 9～10 周｜Excel 30 题实测 + V2 简历',
             tasks: [
-              { id: 't9_1', text: '用 Excel 构造 30 条航线指令 + 20 条故障问答 Golden Set，亲手测出 V1/V2 合法率、Recall@K、Faithfulness 与 Token 成本' },
-              { id: 't9_2', text: '沉淀 2 个真实 Bad Case 复盘（如 LLM 算数学幻觉、航点落陆地拦截），迭代出 V2 简历' }
+              { id: 't9_1', text: '用 Excel 构造 30 条航线指令 + 20 条故障问答 Golden Set，测出 V1/V2 合规率、Recall@K、Faithfulness 与 Token 成本' },
+              { id: 't9_2', text: '沉淀 2 个真实 Bad Case 复盘，迭代出 V2 简历' }
             ]
           }
         ]
@@ -896,6 +1229,8 @@
         weeks: [
           {
             id: 'w11_12',
+            tag: 'W11-12',
+            start: '2027-03-15', end: '2027-03-28',
             name: '第 11～12 周｜第一波试水投递（中型/出海/垂直 B 端先行）',
             tasks: [
               { id: 't11_1', text: '每天精准沟通 15–20 个深圳业务负责人，跟踪已读不回率与约面率（目标 10%–15%+）' }
@@ -903,16 +1238,20 @@
           },
           {
             id: 'w13_14',
+            tag: 'W13-14',
+            start: '2027-03-29', end: '2027-04-11',
             name: '第 13～14 周｜复盘前 5 场真实面试',
             tasks: [
-              { id: 't13_1', text: '逐场记录追问点，整理 20 道高频问答库（重点打磨转岗动机、工龄质疑、AI 评估细节）' }
+              { id: 't13_1', text: '逐场记录追问点，整理 20 道高频问答库（转岗动机、工龄质疑、AI 评估细节）' }
             ]
           },
           {
             id: 'w15_16',
+            tag: 'W15-16',
+            start: '2027-04-12', end: '2027-04-30',
             name: '第 15～16 周｜针对性补漏 + 压轴精简作品集',
             tasks: [
-              { id: 't15_1', text: '整理 10–15 页精简 PPT 作品集（痛点、架构、关键交互、评测对比与 ROI）；若已拿到 18–22 万优质 Offer 可直接评估上岸' }
+              { id: 't15_1', text: '整理 10–15 页精简 PPT 作品集；若已拿到 18–22 万优质 Offer 可直接评估上岸' }
             ]
           }
         ]
@@ -926,6 +1265,8 @@
         weeks: [
           {
             id: 'w17_20',
+            tag: 'W17-20',
+            start: '2027-05-01', end: '2027-05-31',
             name: '第 17～20 周｜第二波主力投递（优先内推）',
             tasks: [
               { id: 't17_1', text: '用 V3 简历 + 作品集冲刺深圳核心目标（大疆/无人与机器人、顺丰科技、金蝶、深信服、腾讯 CSIG 生态、华为政企/云、头部出海 AI）' },
@@ -934,10 +1275,12 @@
           },
           {
             id: 'w21_24',
+            tag: 'W21-24',
+            start: '2027-06-01', end: '2027-06-30',
             name: '第 21～24 周｜终面谈薪、比对 Offer 与入职深圳',
             tasks: [
               { id: 't21_1', text: '按「真实 AI/B端业务含金量 > 团队与直属 Leader > 固定月薪结构」比对 Offer 并谈薪' },
-              { id: 't21_2', text: '完成现公司交接与深圳落脚区域（南山/西丽/宝安/坂田等）租房准备' }
+              { id: 't21_2', text: '完成现公司交接与深圳落脚区域租房准备' }
             ]
           }
         ]
@@ -945,6 +1288,10 @@
     ];
 
     let state = loadState();
+    let currentMonthIdx = 0; // Start on 2026-12 (contains today 2026-12-26)
+    let selectedDateKey = TODAY_KEY;
+    let flipMode = 'desk'; // 'desk' | 'book'
+    let isFlipping = false;
     let roadmapFilter = 'all';
     let timerSeconds = 45 * 60;
     let timerInterval = null;
@@ -952,11 +1299,23 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            checkedTasks: {},
+            weekNotes: {},
+            dayNotes: {},
+            jds: [],
+            evals: [],
+            checkins: {},
+            ...parsed
+          };
+        }
       } catch (e) {}
       return {
         checkedTasks: {},
         weekNotes: {},
+        dayNotes: {},
         jds: [],
         evals: [
           { id: 'demo1', version: '示例：V1 初始提示词', total: 30, valid: 20, recall: 21, faith: 24, cost: '2.8s / 1400 tokens' },
@@ -980,6 +1339,26 @@
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
     }
 
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function toDateKey(y, m, d) { return `${y}-${pad2(m)}-${pad2(d)}`; }
+
+    function findWeekAndPhaseForDate(dateKey) {
+      for (const phase of DEFAULT_ROADMAP) {
+        for (const week of phase.weeks) {
+          if (dateKey >= week.start && dateKey <= week.end) {
+            return { phase, week };
+          }
+        }
+      }
+      return null;
+    }
+
     // Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -990,7 +1369,309 @@
       });
     });
 
-    // Roadmap
+    // Build spiral rings
+    function renderSpiralRings() {
+      const container = document.getElementById('spiralRings');
+      const count = window.innerWidth < 600 ? 7 : 12;
+      container.innerHTML = Array.from({ length: count }, () => '<div class="ring"></div>').join('');
+    }
+
+    function setFlipMode(mode) {
+      flipMode = mode;
+      document.getElementById('modeDeskBtn').classList.toggle('active', mode === 'desk');
+      document.getElementById('modeBookBtn').classList.toggle('active', mode === 'book');
+      showToast(mode === 'desk' ? '已切换：台历向上掀页效果' : '已切换：书页左右翻动效果');
+    }
+
+    function renderMonthPills() {
+      const wrap = document.getElementById('monthPills');
+      wrap.innerHTML = PLAN_MONTHS.map((m, idx) => `
+        <button class="month-pill ${idx === currentMonthIdx ? 'active' : ''}" onclick="flipToMonth(${idx})">${m.label}</button>
+      `).join('');
+    }
+
+    function buildCalendarPageHtml(monthIdx) {
+      const cfg = PLAN_MONTHS[monthIdx];
+      const firstDay = new Date(cfg.year, cfg.month - 1, 1);
+      const daysInMonth = new Date(cfg.year, cfg.month, 0).getDate();
+      // Monday = 0 ... Sunday = 6
+      const startWeekday = (firstDay.getDay() + 6) % 7;
+      const prevMonthDays = new Date(cfg.year, cfg.month - 1, 0).getDate();
+
+      const cells = [];
+      // Previous month tail
+      for (let i = startWeekday - 1; i >= 0; i--) {
+        const d = prevMonthDays - i;
+        const pm = cfg.month === 1 ? 12 : cfg.month - 1;
+        const py = cfg.month === 1 ? cfg.year - 1 : cfg.year;
+        cells.push({ y: py, m: pm, d, other: true });
+      }
+      // Current month
+      for (let d = 1; d <= daysInMonth; d++) {
+        cells.push({ y: cfg.year, m: cfg.month, d, other: false });
+      }
+      // Next month head to complete 35 or 42 cells
+      const targetLen = cells.length <= 35 ? 35 : 42;
+      let nextD = 1;
+      const nm = cfg.month === 12 ? 1 : cfg.month + 1;
+      const ny = cfg.month === 12 ? cfg.year + 1 : cfg.year;
+      while (cells.length < targetLen) {
+        cells.push({ y: ny, m: nm, d: nextD++, other: true });
+      }
+
+      const daysHtml = cells.map((c, idx) => {
+        const key = toDateKey(c.y, c.m, c.d);
+        const match = findWeekAndPhaseForDate(key);
+        const ms = MILESTONES[key];
+        const checked = !!state.checkins[key];
+        const hasNote = !!(state.dayNotes[key] && state.dayNotes[key].trim());
+        const isToday = key === TODAY_KEY;
+        const isSelected = key === selectedDateKey;
+        const isMonday = idx % 7 === 0;
+        const showWeekTag = match && (isMonday || key === match.week.start);
+
+        const cls = [
+          'cal-cell',
+          c.other ? 'other-month' : '',
+          isSelected ? 'selected' : '',
+          isToday ? 'is-today' : '',
+          checked ? 'checked-day' : ''
+        ].filter(Boolean).join(' ');
+
+        return `
+          <div class="${cls}" onclick="selectDate('${key}', ${c.other})">
+            <div class="cal-cell-top">
+              <span class="cal-day-num">${c.d}</span>
+              ${showWeekTag ? `<span class="cal-week-tag tag-${match.phase.id}">${match.week.tag}</span>` : ''}
+            </div>
+            ${ms ? `<div class="cal-milestone ms-${ms.phase}" title="${escapeHtml(ms.text)}">${escapeHtml(ms.text)}</div>` : ''}
+            <div class="cal-cell-bottom">
+              <div class="cal-dot-row">
+                ${checked ? '<span class="dot-check" title="已打卡">✓</span>' : ''}
+                ${hasNote ? '<span class="dot-note" title="有当日记录"></span>' : ''}
+              </div>
+              ${isToday ? '<span style="font-size:10px;color:#ef4444;font-weight:700;">今天</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="cal-page-head">
+          <div class="cal-month-title">
+            <span class="cal-month-big">${cfg.month}月</span>
+            <span class="cal-year-small">${cfg.year}年</span>
+            <span class="pill ${cfg.phaseId === 'p1' ? 'pill-blue' : cfg.phaseId === 'p2' ? 'pill-purple' : cfg.phaseId === 'p3' ? 'pill-amber' : 'pill-green'}">
+              ${monthIdx + 1} / ${PLAN_MONTHS.length} 页
+            </span>
+          </div>
+          <div class="cal-nav-btns">
+            <button class="cal-nav-btn" onclick="flipStep(-1)" ${monthIdx === 0 ? 'disabled' : ''}>← 上一月</button>
+            <button class="cal-nav-btn" onclick="jumpToToday()">回到今天</button>
+            <button class="cal-nav-btn" onclick="flipStep(1)" ${monthIdx === PLAN_MONTHS.length - 1 ? 'disabled' : ''}>下一月 →</button>
+          </div>
+        </div>
+        <div class="cal-phase-banner phase-bg-${cfg.phaseId}">
+          <span><strong>本月核心主线：</strong>${escapeHtml(cfg.banner)}</span>
+          <span style="opacity:0.8;font-size:11.5px;">提示：支持键盘 ← / → 翻页</span>
+        </div>
+        <div class="cal-weekdays">
+          <div class="cal-weekday">一</div>
+          <div class="cal-weekday">二</div>
+          <div class="cal-weekday">三</div>
+          <div class="cal-weekday">四</div>
+          <div class="cal-weekday">五</div>
+          <div class="cal-weekday">六</div>
+          <div class="cal-weekday">日</div>
+        </div>
+        <div class="cal-days-grid">${daysHtml}</div>
+      `;
+    }
+
+    function renderCalendarPageDirect() {
+      const pageEl = document.getElementById('calendarPage');
+      pageEl.innerHTML = buildCalendarPageHtml(currentMonthIdx);
+      renderMonthPills();
+    }
+
+    function flipStep(delta) {
+      const next = currentMonthIdx + delta;
+      if (next < 0 || next >= PLAN_MONTHS.length) return;
+      flipToMonth(next);
+    }
+
+    function flipToMonth(targetIdx) {
+      if (targetIdx === currentMonthIdx || isFlipping) return;
+      isFlipping = true;
+      const direction = targetIdx > currentMonthIdx ? 1 : -1;
+      const stage = document.getElementById('calendarStage');
+      const pageEl = document.getElementById('calendarPage');
+
+      // Remove any stale clone
+      stage.querySelectorAll('.calendar-flip-clone').forEach(el => el.remove());
+
+      if (direction === 1) {
+        // Flipping forward: clone old page on top and flip it away
+        const clone = pageEl.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.classList.add('calendar-flip-clone', flipMode === 'desk' ? 'flip-desk-next-out' : 'flip-book-next-out');
+        stage.appendChild(clone);
+
+        currentMonthIdx = targetIdx;
+        pageEl.innerHTML = buildCalendarPageHtml(currentMonthIdx);
+        pageEl.classList.remove('page-reveal');
+        void pageEl.offsetWidth;
+        pageEl.classList.add('page-reveal');
+        renderMonthPills();
+
+        setTimeout(() => {
+          clone.remove();
+          isFlipping = false;
+        }, 580);
+      } else {
+        // Flipping backward: put new page in a clone that flips back down onto old page
+        currentMonthIdx = targetIdx;
+        const newHtml = buildCalendarPageHtml(currentMonthIdx);
+        const clone = document.createElement('div');
+        clone.className = 'calendar-page calendar-flip-clone ' + (flipMode === 'desk' ? 'flip-desk-prev-in' : 'flip-book-prev-in');
+        clone.innerHTML = newHtml;
+        stage.appendChild(clone);
+        renderMonthPills();
+
+        setTimeout(() => {
+          pageEl.innerHTML = newHtml;
+          clone.remove();
+          isFlipping = false;
+        }, 540);
+      }
+    }
+
+    function jumpToToday() {
+      selectedDateKey = TODAY_KEY;
+      if (currentMonthIdx !== 0) {
+        flipToMonth(0);
+        setTimeout(() => {
+          renderCalendarPageDirect();
+          renderDayPanel();
+        }, 600);
+      } else {
+        renderCalendarPageDirect();
+        renderDayPanel();
+      }
+    }
+
+    function selectDate(dateKey, isOtherMonth) {
+      selectedDateKey = dateKey;
+      if (isOtherMonth) {
+        const [y, m] = dateKey.split('-').map(Number);
+        const targetIdx = PLAN_MONTHS.findIndex(pm => pm.year === y && pm.month === m);
+        if (targetIdx !== -1 && targetIdx !== currentMonthIdx) {
+          flipToMonth(targetIdx);
+          renderDayPanel();
+          return;
+        }
+      }
+      renderCalendarPageDirect();
+      renderDayPanel();
+    }
+
+    function renderDayPanel() {
+      const panel = document.getElementById('dayPanel');
+      const match = findWeekAndPhaseForDate(selectedDateKey);
+      const ms = MILESTONES[selectedDateKey];
+      const checked = !!state.checkins[selectedDateKey];
+      const dayNote = state.dayNotes[selectedDateKey] || '';
+
+      const [y, m, d] = selectedDateKey.split('-').map(Number);
+      const weekDayNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const wd = weekDayNames[new Date(y, m - 1, d).getDay()];
+
+      let tasksBlock = '<p style="font-size:13px;color:var(--text-muted);margin:10px 0;">该日期在 6 个月核心作战周期之外，你可以自由安排休息或复盘。</p>';
+      let phasePill = '<span class="pill pill-blue">自由安排</span>';
+      let gateHtml = '';
+
+      if (match) {
+        const { phase, week } = match;
+        const pillCls = phase.id === 'p1' ? 'pill-blue' : phase.id === 'p2' ? 'pill-purple' : phase.id === 'p3' ? 'pill-amber' : 'pill-green';
+        phasePill = `<span class="pill ${pillCls}">${week.tag} · ${escapeHtml(phase.title.split('：')[1])}</span>`;
+        tasksBlock = `
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text);">${escapeHtml(week.name)}</div>
+          <div class="task-list">
+            ${week.tasks.map(t => {
+              const done = !!state.checkedTasks[t.id];
+              return `
+                <label class="task-item ${done ? 'done' : ''}">
+                  <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
+                  <span class="task-text">${escapeHtml(t.text)}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+        gateHtml = `<div class="gate-box" style="margin-top:12px;"><strong>阶段验收：</strong>${escapeHtml(phase.gate)}</div>`;
+      }
+
+      panel.innerHTML = `
+        <div class="day-panel-head">
+          <div>
+            <div class="day-panel-date">${y}年${m}月${d}日 <span style="font-size:14px;font-weight:600;color:var(--text-muted);">${wd}</span></div>
+            <div class="day-panel-sub" style="margin-top:6px;">${phasePill}</div>
+          </div>
+          <button class="btn ${checked ? 'btn-success' : 'btn-outline'}" onclick="toggleCheckinDate('${selectedDateKey}')">
+            ${checked ? '✓ 今日已打卡' : '+ 标记今日打卡'}
+          </button>
+        </div>
+
+        ${ms ? `<div class="callout callout-info" style="margin-bottom:14px;"><strong>关键里程碑：</strong>${escapeHtml(ms.text)}</div>` : ''}
+
+        <div style="margin-bottom:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">所属周核心交付任务（双向同步）</div>
+          ${tasksBlock}
+          ${gateHtml}
+        </div>
+
+        <div>
+          <label style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">当日作战随手记（自动保存）</label>
+          <textarea class="note-box" placeholder="记录今天刷了哪几家深圳公司、面试追问或 Dify 实测进展..." oninput="saveDayNote('${selectedDateKey}', this.value)">${escapeHtml(dayNote)}</textarea>
+        </div>
+      `;
+    }
+
+    function saveDayNote(dateKey, val) {
+      state.dayNotes[dateKey] = val;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      // Update dot indicator without full animation
+      renderCalendarPageDirect();
+    }
+
+    function toggleCheckinDate(dateKey) {
+      if (state.checkins[dateKey]) delete state.checkins[dateKey];
+      else state.checkins[dateKey] = true;
+      saveState(state.checkins[dateKey] ? `${dateKey} 已打卡` : `${dateKey} 已取消打卡`);
+      renderCalendarPageDirect();
+      renderDayPanel();
+    }
+
+    // Keyboard & Touch swipe for flipping calendar
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (!document.getElementById('tab-calendar').classList.contains('active')) return;
+      if (e.key === 'ArrowRight') flipStep(1);
+      if (e.key === 'ArrowLeft') flipStep(-1);
+    });
+
+    let touchStartX = 0;
+    const stageEl = document.getElementById('calendarStage');
+    stageEl.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    stageEl.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0) flipStep(1);
+        else flipStep(-1);
+      }
+    }, { passive: true });
+
+    // Roadmap List (Tab 2)
     function setRoadmapFilter(filter, el) {
       roadmapFilter = filter;
       document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
@@ -1001,51 +1682,36 @@
     function renderRoadmap() {
       const container = document.getElementById('roadmapContainer');
       container.innerHTML = '';
-
       DEFAULT_ROADMAP.forEach(phase => {
         if (roadmapFilter.startsWith('p') && roadmapFilter !== phase.id) return;
-
-        let phaseTotal = 0;
-        let phaseDone = 0;
-        phase.weeks.forEach(w => w.tasks.forEach(t => {
-          phaseTotal++;
-          if (state.checkedTasks[t.id]) phaseDone++;
-        }));
-        const phasePct = phaseTotal ? Math.round((phaseDone / phaseTotal) * 100) : 0;
+        let total = 0, done = 0;
+        phase.weeks.forEach(w => w.tasks.forEach(t => { total++; if (state.checkedTasks[t.id]) done++; }));
+        const pct = total ? Math.round((done / total) * 100) : 0;
 
         const weeksHtml = phase.weeks.map(week => {
-          const visibleTasks = roadmapFilter === 'todo'
-            ? week.tasks.filter(t => !state.checkedTasks[t.id])
-            : week.tasks;
-          if (roadmapFilter === 'todo' && visibleTasks.length === 0) return '';
-
+          const visibleTasks = roadmapFilter === 'todo' ? week.tasks.filter(t => !state.checkedTasks[t.id]) : week.tasks;
+          if (roadmapFilter === 'todo' && !visibleTasks.length) return '';
           const tasksHtml = visibleTasks.map(t => {
-            const done = !!state.checkedTasks[t.id];
+            const isDone = !!state.checkedTasks[t.id];
             return `
-              <label class="task-item ${done ? 'done' : ''}">
-                <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
+              <label class="task-item ${isDone ? 'done' : ''}">
+                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
                 <span class="task-text">${escapeHtml(t.text)}</span>
               </label>
             `;
           }).join('');
-
-          const noteVal = state.weekNotes[week.id] || '';
           return `
             <div class="week-block ${week.isCurrent ? 'current-week' : ''}">
-              <div class="week-top">
-                <div class="week-name">
-                  ${escapeHtml(week.name)}
-                  ${week.isCurrent ? '<span class="pill pill-blue">当前进度</span>' : ''}
-                </div>
+              <div class="week-name">
+                ${escapeHtml(week.name)}
+                <span class="pill pill-blue">${week.start.slice(5)} ~ ${week.end.slice(5)}</span>
               </div>
               <div class="task-list">${tasksHtml}</div>
-              <textarea class="week-note" placeholder="记录本周进展、踩坑或面试反馈（自动保存）..." oninput="saveWeekNote('${week.id}', this.value)">${escapeHtml(noteVal)}</textarea>
             </div>
           `;
         }).join('');
 
         if (roadmapFilter === 'todo' && !weeksHtml.trim()) return;
-
         const card = document.createElement('div');
         card.className = 'phase-card';
         card.innerHTML = `
@@ -1054,9 +1720,9 @@
               <div class="phase-title">${escapeHtml(phase.title)}</div>
               <div class="phase-goal">${escapeHtml(phase.goal)}</div>
             </div>
-            <div class="phase-meta">
+            <div style="display:flex;gap:8px;align-items:center;">
               <span class="pill pill-blue">${escapeHtml(phase.period)}</span>
-              <span class="pill ${phasePct === 100 ? 'pill-green' : 'pill-amber'}">${phaseDone}/${phaseTotal} (${phasePct}%)</span>
+              <span class="pill ${pct === 100 ? 'pill-green' : 'pill-amber'}">${done}/${total} (${pct}%)</span>
             </div>
           </div>
           <div class="phase-body">
@@ -1066,35 +1732,23 @@
         `;
         container.appendChild(card);
       });
-
-      if (!container.innerHTML.trim()) {
-        container.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);">当前筛选下暂无未完成任务，太棒了！</div>';
-      }
     }
 
     function toggleTask(taskId) {
       state.checkedTasks[taskId] = !state.checkedTasks[taskId];
       saveState(state.checkedTasks[taskId] ? '已完成一项任务' : '已取消勾选');
       renderRoadmap();
-    }
-
-    function saveWeekNote(weekId, val) {
-      state.weekNotes[weekId] = val;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderDayPanel();
     }
 
     // JD Tracker
     function addJd() {
       const company = document.getElementById('jdCompany').value.trim();
       const role = document.getElementById('jdRole').value.trim();
-      if (!company || !role) {
-        showToast('请至少填写公司名称和岗位名称');
-        return;
-      }
+      if (!company || !role) { showToast('请填写公司和岗位名称'); return; }
       state.jds.unshift({
         id: 'jd_' + Date.now(),
-        company,
-        role,
+        company, role,
         track: document.getElementById('jdTrack').value,
         salary: document.getElementById('jdSalary').value.trim() || '-',
         exp: document.getElementById('jdExp').value.trim() || '-',
@@ -1127,7 +1781,6 @@
       document.getElementById('jdSimCount').textContent = state.jds.filter(j => j.track === 'sim').length;
       document.getElementById('jdB2bCount').textContent = state.jds.filter(j => j.track === 'b2b').length;
       document.getElementById('jdPlatCount').textContent = state.jds.filter(j => j.track === 'plat').length;
-
       const tbody = document.getElementById('jdTableBody');
       if (!state.jds.length) {
         tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px;">还没有录入深圳 JD，本周先从 Boss/脉脉收集第一批吧！</td></tr>';
@@ -1139,7 +1792,7 @@
           <td>${trackMap[j.track] || ''}</td>
           <td>${escapeHtml(j.salary)}</td>
           <td>${escapeHtml(j.exp)}</td>
-          <td style="max-width:260px;">${escapeHtml(j.req)}</td>
+          <td style="max-width:250px;">${escapeHtml(j.req)}</td>
           <td>${fitMap[j.fit] || escapeHtml(j.fit)}</td>
           <td><button class="btn btn-danger-ghost" onclick="deleteJd('${j.id}')">删除</button></td>
         </tr>
@@ -1154,10 +1807,7 @@
       const recall = Math.max(0, parseInt(document.getElementById('evRecall').value, 10) || 0);
       const faith = Math.max(0, parseInt(document.getElementById('evFaith').value, 10) || 0);
       const cost = document.getElementById('evCost').value.trim() || '-';
-      if (!version) {
-        showToast('请填写版本名称（如 V1 / V2）');
-        return;
-      }
+      if (!version) { showToast('请填写版本名称'); return; }
       state.evals.push({ id: 'ev_' + Date.now(), version, total, valid, recall, faith, cost });
       document.getElementById('evVersion').value = '';
       saveState('已记录本轮评测指标');
@@ -1186,10 +1836,10 @@
       `).join('');
     }
 
-    // Timer & Checkin
+    // Timer
     function updateTimerDisplay() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-      const s = String(timerSeconds % 60).padStart(2, '0');
+      const m = pad2(Math.floor(timerSeconds / 60));
+      const s = pad2(timerSeconds % 60);
       document.getElementById('timerDisplay').textContent = `${m}:${s}`;
     }
 
@@ -1209,10 +1859,10 @@
             clearInterval(timerInterval);
             timerInterval = null;
             btn.textContent = '开始专注';
-            const todayKey = formatDateKey(new Date());
-            state.checkins[todayKey] = true;
-            saveState('🎉 完成 45 分钟专注，已自动今日打卡！');
-            renderCheckins();
+            state.checkins[TODAY_KEY] = true;
+            saveState('🎉 完成专注，已自动在日历今日打卡！');
+            renderCalendarPageDirect();
+            renderDayPanel();
           }
         }, 1000);
       }
@@ -1226,44 +1876,7 @@
       updateTimerDisplay();
     }
 
-    function formatDateKey(d) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    function toggleTodayCheckin() {
-      const key = formatDateKey(new Date());
-      toggleCheckinDate(key);
-    }
-
-    function toggleCheckinDate(key) {
-      if (state.checkins[key]) delete state.checkins[key];
-      else state.checkins[key] = true;
-      saveState(state.checkins[key] ? `${key} 已打卡` : `${key} 已取消打卡`);
-      renderCheckins();
-    }
-
-    function renderCheckins() {
-      const grid = document.getElementById('checkinGrid');
-      grid.innerHTML = '';
-      const today = new Date();
-      for (let i = 27; i >= 0; i--) {
-        const d = new Date(today);
-        d.setDate(today.getDate() - i);
-        const key = formatDateKey(d);
-        const checked = !!state.checkins[key];
-        const cell = document.createElement('div');
-        cell.className = 'day-cell' + (checked ? ' checked' : '');
-        cell.title = key;
-        cell.innerHTML = `<span>${d.getMonth() + 1}/${d.getDate()}</span><span>${checked ? '✓' : ''}</span>`;
-        cell.onclick = () => toggleCheckinDate(key);
-        grid.appendChild(cell);
-      }
-    }
-
-    // Hero KPI update
+    // Hero KPIs
     function updateHeroStats() {
       let total = 0, done = 0;
       DEFAULT_ROADMAP.forEach(p => p.weeks.forEach(w => w.tasks.forEach(t => {
@@ -1284,7 +1897,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `shenzhen-pm-plan-backup-${formatDateKey(new Date())}.json`;
+      a.download = `shenzhen-pm-calendar-backup-${TODAY_KEY}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('已导出备份文件');
@@ -1297,7 +1910,7 @@
       reader.onload = ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          state = { checkedTasks: {}, weekNotes: {}, jds: [], evals: [], checkins: {}, ...parsed };
+          state = { checkedTasks: {}, weekNotes: {}, dayNotes: {}, jds: [], evals: [], checkins: {}, ...parsed };
           saveState('已恢复进度备份');
           renderAll();
         } catch (err) {
@@ -1308,21 +1921,18 @@
       e.target.value = '';
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
-
     function renderAll() {
+      renderSpiralRings();
+      renderCalendarPageDirect();
+      renderDayPanel();
       renderRoadmap();
       renderJds();
       renderEvals();
-      renderCheckins();
       updateHeroStats();
       updateTimerDisplay();
     }
 
+    window.addEventListener('resize', renderSpiralRings);
     renderAll();
   </script>
 </body>
