@@ -39,9 +39,10 @@
     }
 
     .container {
-      max-width: 1220px;
+      width: 100%;
+      max-width: 100%;
       margin: 0 auto;
-      padding: 20px 18px 64px;
+      padding: 18px 28px 48px;
     }
 
     /* Hero */
@@ -188,8 +189,8 @@
     /* ================= 3D FLIP CALENDAR ================= */
     .cal-workspace {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.75fr) minmax(360px, 0.85fr);
+      gap: 22px;
       align-items: start;
     }
 
@@ -480,10 +481,10 @@
       padding: 12px 14px 18px;
     }
     .cal-cell {
-      min-height: 78px;
+      min-height: 92px;
       border-radius: 11px;
       border: 1px solid #edf2f7;
-      padding: 7px 7px 6px;
+      padding: 8px 9px 7px;
       background: #fff;
       cursor: pointer;
       display: flex;
@@ -548,12 +549,12 @@
     .tag-p4 { background: #d1fae5; color: #047857; }
 
     .cal-milestone {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
-      line-height: 1.25;
-      padding: 2px 5px;
-      border-radius: 5px;
-      margin-top: 4px;
+      line-height: 1.3;
+      padding: 3px 6px;
+      border-radius: 6px;
+      margin-top: 5px;
       overflow: hidden;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1617,7 +1618,7 @@
             <div class="day-panel-date">${y}年${m}月${d}日 <span style="font-size:14px;font-weight:600;color:var(--text-muted);">${wd}</span></div>
             <div class="day-panel-sub" style="margin-top:6px;">${phasePill}</div>
           </div>
-          <button class="btn ${checked ? 'btn-success' : 'btn-outline'}" onclick="toggleCheckinDate('${selectedDateKey}')">
+          <button class="btn ${checked ? 'btn-success' : 'btn-outline'}" style="white-space:nowrap;flex-shrink:0;" onclick="toggleCheckinDate('${selectedDateKey}')">
             ${checked ? '✓ 今日已打卡' : '+ 标记今日打卡'}
           </button>
         </div>
