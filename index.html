@@ -1585,7 +1585,7 @@
         </div>
         <div class="cal-phase-banner phase-bg-${cfg.phaseId}">
           <span><strong>本月核心主线：</strong>${escapeHtml(cfg.banner)}</span>
-          <span style="opacity:0.8;font-size:11.5px;">提示：支持键盘 ← / → 翻页</span>
+          <span style="opacity:0.8;font-size:11.5px;">提示：鼠标滚轮 / 键盘 ← → / 滑动均可翻页</span>
         </div>
         <div class="cal-weekdays">
           <div class="cal-weekday">一</div>
@@ -1773,7 +1773,18 @@
     });
 
     let touchStartX = 0;
+    let lastWheelFlipAt = 0;
     const stageEl = document.getElementById('calendarStage');
+    stageEl.addEventListener('wheel', e => {
+      if (!document.getElementById('tab-calendar').classList.contains('active')) return;
+      if (Math.abs(e.deltaY) < 12) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (isFlipping || now - lastWheelFlipAt < 650) return;
+      lastWheelFlipAt = now;
+      if (e.deltaY > 0) flipStep(1);
+      else flipStep(-1);
+    }, { passive: false });
     stageEl.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
     stageEl.addEventListener('touchend', e => {
       const dx = e.changedTouches[0].screenX - touchStartX;
