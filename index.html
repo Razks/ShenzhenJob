@@ -42,40 +42,72 @@
       width: 100%;
       max-width: 100%;
       margin: 0 auto;
-      padding: 18px 28px 48px;
+      padding: 10px 22px 14px;
     }
 
-    /* Hero */
+    /* Compact Single-Row Hero */
     .hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #1d4ed8 100%);
       color: #fff;
-      border-radius: 18px;
-      padding: 22px 26px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+      border-radius: 14px;
+      padding: 11px 18px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
     }
     .hero-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
+      gap: 5px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       color: #dbeafe;
-      margin-bottom: 8px;
     }
-    .hero h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-    .hero-sub { font-size: 13px; color: #cbd5e1; max-width: 680px; }
-    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero h1 { font-size: 17px; font-weight: 700; margin: 0; white-space: nowrap; }
+    .hero-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: center;
+    }
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 12px;
+      color: #dbeafe;
+      white-space: nowrap;
+    }
+    .hero-chip strong { color: #fff; font-size: 13.5px; }
+    .mini-progress {
+      width: 54px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .hero-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
@@ -138,23 +170,23 @@
     /* Tabs */
     .tabs {
       display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 6px;
+      margin-bottom: 10px;
       background: var(--surface);
-      padding: 6px;
-      border-radius: 14px;
+      padding: 4px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       overflow-x: auto;
     }
     .tab-btn {
       flex: 1;
-      min-width: 128px;
-      padding: 10px 12px;
+      min-width: 120px;
+      padding: 7px 10px;
       border: none;
       background: transparent;
-      border-radius: 10px;
-      font-size: 13.5px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
@@ -198,9 +230,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
     .month-pills {
       display: flex;
@@ -252,22 +284,22 @@
     /* Desk calendar binding + 3D stage */
     .desk-calendar-shell {
       position: relative;
-      padding-top: 14px;
+      padding-top: 10px;
     }
     .spiral-rings {
       position: absolute;
       top: 0;
       left: 28px;
       right: 28px;
-      height: 28px;
+      height: 20px;
       display: flex;
       justify-content: space-between;
       z-index: 20;
       pointer-events: none;
     }
     .ring {
-      width: 14px;
-      height: 28px;
+      width: 12px;
+      height: 20px;
       border-radius: 999px;
       background: linear-gradient(180deg, #94a3b8 0%, #e2e8f0 40%, #475569 100%);
       box-shadow: 0 2px 4px rgba(15, 23, 42, 0.25);
@@ -276,11 +308,11 @@
     .ring::after {
       content: "";
       position: absolute;
-      bottom: -4px;
+      bottom: -3px;
       left: 50%;
       transform: translateX(-50%);
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #1e293b;
       opacity: 0.22;
@@ -290,7 +322,7 @@
     .calendar-stage {
       position: relative;
       perspective: 1800px;
-      min-height: 540px;
+      min-height: 0;
     }
     .calendar-stack-back {
       position: absolute;
@@ -397,12 +429,12 @@
 
     /* Calendar page header */
     .cal-page-head {
-      padding: 22px 22px 16px;
+      padding: 13px 18px 10px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       background: linear-gradient(180deg, #fafcff 0%, #ffffff 100%);
     }
@@ -413,7 +445,7 @@
       flex-wrap: wrap;
     }
     .cal-month-big {
-      font-size: 26px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -447,8 +479,8 @@
     .cal-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .cal-phase-banner {
-      padding: 10px 22px;
-      font-size: 12.5px;
+      padding: 6px 18px;
+      font-size: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -464,7 +496,7 @@
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      padding: 10px 14px 6px;
+      padding: 6px 12px 4px;
       border-bottom: 1px solid #f1f5f9;
     }
     .cal-weekday {
@@ -477,14 +509,14 @@
     .cal-days-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      padding: 12px 14px 18px;
+      gap: 5px;
+      padding: 8px 12px 12px;
     }
     .cal-cell {
-      min-height: 92px;
-      border-radius: 11px;
+      min-height: 74px;
+      border-radius: 10px;
       border: 1px solid #edf2f7;
-      padding: 8px 9px 7px;
+      padding: 6px 8px 5px;
       background: #fff;
       cursor: pointer;
       display: flex;
@@ -596,31 +628,31 @@
     .day-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 14px 16px;
       box-shadow: var(--shadow);
       position: sticky;
-      top: 16px;
+      top: 12px;
     }
     .day-panel-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      padding-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
-    .day-panel-date { font-size: 20px; font-weight: 800; }
-    .day-panel-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+    .day-panel-date { font-size: 18px; font-weight: 800; }
+    .day-panel-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 
     .cal-legend {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      margin-top: 12px;
+      margin-top: 8px;
       padding: 0 6px;
     }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
@@ -670,16 +702,16 @@
 
     .note-box {
       width: 100%;
-      min-height: 76px;
-      padding: 10px 12px;
+      min-height: 54px;
+      padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text);
       background: var(--surface-2);
       resize: vertical;
-      margin-top: 6px;
+      margin-top: 5px;
     }
     .note-box:focus { outline: none; border-color: var(--primary); background: #fff; }
 
@@ -843,42 +875,30 @@
 </head>
 <body>
   <div class="container">
-    <!-- Hero -->
+    <!-- Compact Single-Row Hero -->
     <section class="hero">
       <div class="hero-top">
-        <div>
-          <div class="hero-badge">📅 深圳转型 3D 翻页作战台 · 2026年12月 — 2027年6月</div>
-          <h1>从算法交付 → 深圳 AI / B端技术产品经理</h1>
-          <p class="hero-sub">支持点击翻页、键盘 ←/→ 翻页与手机滑动翻页；每日打卡与周任务双向同步，自动本地保存。</p>
+        <div class="hero-brand">
+          <span class="hero-badge">📅 2026.12—2027.06</span>
+          <h1>深圳 AI / B端产品经理 · 翻页作战台</h1>
         </div>
-        <div class="hero-actions">
-          <button class="btn btn-glass" onclick="exportData()">导出进度 JSON</button>
-          <button class="btn btn-glass" onclick="document.getElementById('importFile').click()">导入进度</button>
-          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
-        </div>
-      </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">总计划完成度</div>
-          <div class="kpi-value" id="overallPct">0%</div>
-          <div class="kpi-hint" id="overallCount">已完成 0 / 0 项</div>
-          <div class="progress-track"><div class="progress-fill" id="overallBar" style="width:0%"></div></div>
+        <div class="hero-metrics">
+          <div class="hero-chip">
+            <span>总进度</span>
+            <strong id="overallPct">0%</strong>
+            <span id="overallCount" style="opacity:0.85;font-size:11.5px;">(0/0)</span>
+            <div class="mini-progress"><div class="progress-fill" id="overallBar" style="width:0%"></div></div>
+          </div>
+          <div class="hero-chip"><span>主攻</span><strong>仿真/工具链 + B端 AI</strong></div>
+          <div class="hero-chip"><span>薪资锚点</span><strong>15–22万</strong></div>
+          <div class="hero-chip"><span>JD / 打卡</span><strong><span id="heroJdCount">0</span> 个 · <span id="heroCheckinCount">0</span> 天</strong></div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">主攻赛道（深圳）</div>
-          <div class="kpi-value" style="font-size:15.5px;margin-top:4px;">仿真/工具链 + B端 AI</div>
-          <div class="kpi-hint">吃透 LEINS_V1 底牌 · 务实切入</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">务实薪资锚点</div>
-          <div class="kpi-value">15–22 万</div>
-          <div class="kpi-hint">表现好冲 22–24 万 · 首跳拿正经 PM Title</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">已收录深圳 JD / 累计打卡</div>
-          <div class="kpi-value"><span id="heroJdCount">0</span> 个 · <span id="heroCheckinCount">0</span> 天</div>
-          <div class="kpi-hint">第 1 周目标：收齐 25–30 个深圳 JD</div>
+
+        <div class="hero-actions">
+          <button class="btn btn-glass" style="padding:5px 10px;font-size:12px;" onclick="exportData()">导出 JSON</button>
+          <button class="btn btn-glass" style="padding:5px 10px;font-size:12px;" onclick="document.getElementById('importFile').click()">导入</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
         </div>
       </div>
     </section>
@@ -1886,7 +1906,7 @@
       })));
       const pct = total ? Math.round((done / total) * 100) : 0;
       document.getElementById('overallPct').textContent = pct + '%';
-      document.getElementById('overallCount').textContent = `已完成 ${done} / ${total} 项`;
+      document.getElementById('overallCount').textContent = `(${done}/${total})`;
       document.getElementById('overallBar').style.width = pct + '%';
       document.getElementById('heroJdCount').textContent = state.jds.length;
       document.getElementById('heroCheckinCount').textContent = Object.keys(state.checkins).length;
